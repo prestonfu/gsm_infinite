@@ -1394,12 +1394,10 @@ def generate_problem_text(
     lengthmessageone = lengthperone[template] 
     
     # first estimate the length of the exisiting text 
-    problem_text = ". ".join(problem_segments) 
-    total_text = messageone # initial prompt 
-    for i in range(6): 
-        total_text += "Problem: " + problem_text + " Question: " + question_text + " Solution: " + solution_text + "\n" 
-    total_text += "Problem: " + problem_text + " Question: " + question_text + " Solution: " 
-    length = len(tokenizer.encode(total_text)) # although there is some special prompt tokens not taken in consideration, but it is fine for now 
+    problem_text = ". ".join(problem_segments)
+    total_text = messageone # initial prompt
+    total_text += "Problem: " + problem_text + " Question: " + question_text + " Solution: "
+    length = len(tokenizer.encode(total_text)) # although there is some special prompt tokens not taken in consideration, but it is fine for now
     misslength = target_length - length 
     print(colored("target length {} length {} misslength {}".format(target_length, length, misslength), "yellow")) 
     # we get actual link and missing link here 
@@ -1618,7 +1616,7 @@ def drawAll(
             "64k": 64000, 
             "128k": 128000, 
         } 
-        target_length = converttable[target_length] - 1000 # 1000 is the buffer 
+        target_length = (target_length if isinstance(target_length, int) else converttable[target_length] - 1000) # 1000 is the buffer
         problem_text = generate_problem_text(
             G_necessary, 
             problem_segments, 
